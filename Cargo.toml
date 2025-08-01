@@ -1,0 +1,80 @@
+[package]
+name = "kv-server"
+version = "0.1.0"
+edition = "2024"
+
+[workspace.lints.rust]
+uninlined_format_args = "allow"  # 允许未内联的格式化参数
+[dependencies]
+# Async runtime
+tokio = { version = "1.0", features = ["full"] }
+
+# Protobuf support
+prost = "0.14.1"
+prost-types = "0.14.1"
+
+# Error handling
+thiserror = "2.0.12"
+anyhow = "1.0"
+
+# Logging and tracing
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+# Async traits
+async-trait = "0.1"
+
+# Bytes handling
+bytes = "1.5"
+tokio-util = { version = "0.7", features = ["codec"] }
+
+# Futures and streams
+futures = "0.3"
+
+# Serialization (for future config support)
+serde = { version = "1.0", features = ["derive"], optional = true }
+toml = { version = "0.9.2", optional = true }
+
+[build-dependencies]
+prost-build = "0.14.1"
+which = "8.0.0"
+
+[dev-dependencies]
+tokio-test = "0.4"
+criterion = { version = "0.6.0", features = ["html_reports"] }
+
+[features]
+default = []
+config = ["serde", "toml"]
+
+# [[bench]]
+# name = "storage_bench"
+# harness = false
+
+# [[bench]]
+# name = "command_bench"
+# harness = false
+
+# [lib]
+# name = "kv_server"
+# path = "src/lib.rs"
+
+# [[bin]]
+# name = "kv-server"
+# path = "src/bin/server.rs"
+
+# [[example]]
+# name = "client"
+# path = "examples/client.rs"
+
+[[example]]
+name = "error_handling"
+path = "examples/error_handling.rs"
+
+[[example]]
+name = "storage_demo"
+path = "examples/storage_demo.rs"
+
+[[example]]
+name = "command_service_demo"
+path = "examples/command_service_demo.rs"

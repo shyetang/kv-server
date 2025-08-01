@@ -1,0 +1,62 @@
+# Rust编译输出
+/target
+target/
+Cargo.lock
+
+# IDE和编辑器文件
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# 操作系统文件
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# 日志文件
+*.log
+logs/
+
+# 临时文件
+*.tmp
+*.temp
+*.bak
+*.backup
+
+# 性能测试报告
+criterion/
+benches/target/
+
+# 配置文件（可能包含敏感信息）
+config.toml
+*.env
+.env*
+
+# 数据库文件
+*.db
+*.sqlite
+*.sqlite3
+data/
+db/
+
+# 生成的protobuf文件的备份
+*.proto.bak
+
+# Rust特定
+**/*.rs.bk
+*.pdb
+
+# 测试覆盖率报告
+tarpaulin-report.html
+cobertura.xml
+lcov.info
+
+# 文档生成
+doc/
+target/doc/
+
+# 缓存
+.cache/
